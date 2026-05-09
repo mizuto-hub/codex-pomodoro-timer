@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-label="ポモドーロタイマー">
+      <section class="timer-panel">
+        <div class="brand-row" aria-label="アプリ名">
+          <div class="tomato-mark" aria-hidden="true">
+            <span class="leaf leaf-left"></span>
+            <span class="leaf leaf-right"></span>
+            <span class="tomato-body"></span>
+          </div>
+          <div>
+            <p class="eyebrow">Pomodoro Timer</p>
+            <h1>ポモドーロ</h1>
+          </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="タイマーモード">
+          <button class="mode-button active" type="button" data-mode="focus" role="tab" aria-selected="true">作業</button>
+          <button class="mode-button" type="button" data-mode="short" role="tab" aria-selected="false">短い休憩</button>
+          <button class="mode-button" type="button" data-mode="long" role="tab" aria-selected="false">長い休憩</button>
+        </div>
+
+        <div class="timer-shell" data-state="idle">
+          <div class="progress-ring" aria-hidden="true">
+            <svg viewBox="0 0 240 240">
+              <circle class="ring-track" cx="120" cy="120" r="106"></circle>
+              <circle class="ring-progress" cx="120" cy="120" r="106"></circle>
+            </svg>
+          </div>
+          <div class="timer-readout">
+            <p class="status-text" id="statusText">集中しましょう</p>
+            <time class="time" id="timeDisplay" datetime="PT25M">25:00</time>
+            <p class="session-count" id="sessionCount">完了セッション 0</p>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="タイマー操作">
+          <button class="icon-button secondary" type="button" id="resetButton" aria-label="リセット" title="リセット">
+            <span aria-hidden="true">↺</span>
+          </button>
+          <button class="primary-button" type="button" id="startButton">開始</button>
+          <button class="icon-button secondary" type="button" id="skipButton" aria-label="次へ" title="次へ">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="settings-panel" aria-label="設定">
+        <div class="panel-heading">
+          <h2>設定</h2>
+          <button class="quiet-button" type="button" id="soundButton" aria-pressed="true">通知音 ON</button>
+        </div>
+
+        <label class="setting">
+          <span>作業</span>
+          <input type="number" id="focusInput" min="1" max="180" value="25">
+          <span class="unit">分</span>
+        </label>
+
+        <label class="setting">
+          <span>短い休憩</span>
+          <input type="number" id="shortInput" min="1" max="60" value="5">
+          <span class="unit">分</span>
+        </label>
+
+        <label class="setting">
+          <span>長い休憩</span>
+          <input type="number" id="longInput" min="1" max="90" value="15">
+          <span class="unit">分</span>
+        </label>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="autoStartBreaks" checked>
+          <span>休憩を自動開始</span>
+        </label>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="autoStartFocus">
+          <span>作業を自動開始</span>
+        </label>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
